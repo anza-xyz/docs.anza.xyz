@@ -103,10 +103,10 @@ agave-validator -l /mnt/ledger set-identity /home/sol/unstaked-identity.json
 ln -sf /home/sol/unstaked-identity.json /home/sol/identity.json
 
 # Tower BFT
-scp /mnt/ledger/tower-1_9-$(solana-keygen pubkey /home/sol/staked-identity.json).bin <user>@<IP>/mnt/ledger
+scp /mnt/ledger/tower-1_9-$(solana-keygen pubkey /home/sol/staked-identity.json).bin <user>@<IP>:/mnt/ledger
 
 # Alpenglow
-scp /mnt/ledger/vote_history-$(solana-keygen pubkey /home/sol/staked-identity.json).bin <user>@<IP>/mnt/ledger
+scp /mnt/ledger/vote_history-$(solana-keygen pubkey /home/sol/staked-identity.json).bin <user>@<IP>:/mnt/ledger
 ```
 
 (At this point your primary identity is no longer voting)
