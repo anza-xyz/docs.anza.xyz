@@ -155,20 +155,30 @@ threshold that you set.
 
 ## Regularly Check Account Balances
 
-It is important that you do not accidentally run out of funds in your identity
-account, as your node will stop voting. It is also important to note that this
-account keypair is the most vulnerable of the three keypairs in a vote account
-because the keypair for the identity account is stored on your validator when
-running the `agave-validator` software. How much SOL you should store there is
-up to you. As a best practice, make sure to check the account regularly and
-refill or deduct from it as needed. To check the account balance do:
+It is important that your vote account does not run out of funds. The
+[validator admission ticket (VAT)](../guides/vote-accounts.md#validator-admission-ticket)
+is burned from it once per epoch, and a validator whose vote account cannot pay
+the VAT is not admitted to vote or produce blocks in the following epoch. To
+check the vote account balance do:
+
+```
+solana balance <VOTE_ACCOUNT_ADDRESS>
+```
+
+The identity account keypair is the most vulnerable of the three keypairs in a
+vote account because the keypair for the identity account is stored on your
+validator when running the `agave-validator` software. How much SOL you should
+store there is up to you. As a best practice, make sure to check the account
+regularly and refill or deduct from it as needed. To check the account balance
+do:
 
 ```
 solana balance validator-keypair.json
 ```
 
-> **Note** `agave-watchtower` can monitor for a minimum validator identity
-> balance. See [monitoring best practices](./monitoring.md) for details.
+> **Note** `agave-watchtower` can monitor for a minimum vote account balance and
+> a minimum validator identity balance. See
+> [monitoring best practices](./monitoring.md) for details.
 
 ## Withdrawing From The Vote Account
 

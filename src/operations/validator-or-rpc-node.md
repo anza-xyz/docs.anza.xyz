@@ -29,21 +29,22 @@ transaction fees and storage
 [rent fees](https://solana.com/docs/core/accounts#rent) for each block that it
 produces that is added to the blockchain.
 
-Since all votes in Solana happen on the blockchain, a validator incurs a
-transaction cost for each vote that it makes. These transaction fees amount to
-approximately 1.0 SOL per day.
+A
+[validator admission ticket (VAT)](./guides/vote-accounts.md#validator-admission-ticket)
+of 0.8 SOL is burned from each admitted validator's vote account once per epoch.
 
-> It is important to make sure your validator always has enough SOL in its
-> identity account to pay for these transactions!
+> It is important to make sure your validator's vote account always holds enough
+> SOL to pay the VAT! A validator whose vote account cannot pay it is not
+> admitted to vote or produce blocks in the following epoch.
 
 ### Economics of running a consensus validator
 
 As an operator, it is important to understand how a consensus validator spends
 and earns sol through the protocol.
 
-All validators who vote (consensus validators) must pay vote transaction fees
-for blocks that they agree with. The cost of voting can be up to 1.1 SOL per
-day.
+All validators who vote (consensus validators) must pay the
+[validator admission ticket (VAT)](./guides/vote-accounts.md#validator-admission-ticket)
+of 0.8 SOL per epoch.
 
 A voting validator can earn SOL through 2 methods:
 
