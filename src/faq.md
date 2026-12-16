@@ -33,7 +33,7 @@ Anyone can operate a validator.  All Solana clusters are permissionless. A new o
 
 ### Is there a validator set or limited number of validators that can operate?
 
-No, all Solana clusters are permissionless.  There is no limit to the number of active validators that can participate in consensus.  Validators participating in consensus (voting validators) incur transaction fees for each vote.  A voting validator can expect to incur up to 1.1 SOL per day in vote transaction fees.
+Yes.  At most 2,000 validators are admitted to vote and produce blocks in each epoch.  To be admitted, a validator's vote account must have a BLS public key set and hold enough SOL to pay the [validator admission ticket (VAT)](./operations/guides/vote-accounts.md#validator-admission-ticket).  If more than 2,000 vote accounts qualify, the ones with the most stake are admitted.  A VAT of 0.8 SOL is burned from each admitted validator's vote account once per epoch.
 
 ### What are the hardware requirements for running a validator?
 

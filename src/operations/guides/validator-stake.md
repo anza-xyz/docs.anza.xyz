@@ -92,18 +92,9 @@ only be earned while the validator is up and running. Further, once staked, the
 validator becomes an important part of the network. In order to safely remove a
 validator from the network, first deactivate its stake.
 
-At the end of each slot, a validator is expected to send a vote transaction.
-These vote transactions are paid for by lamports from a validator's identity
-account.
-
-This is a normal transaction so the standard transaction fee will apply. The
-transaction fee range is defined by the genesis block. The actual fee will
-fluctuate based on transaction load. You can determine the current fee via the
-[RPC API "getRecentBlockhash"](https://solana.com/docs/rpc/deprecated/getrecentblockhash) before submitting
-a transaction.
-
-Learn more about
-[transaction fees here](../../implemented-proposals/transaction-fees.md).
+A
+[validator admission ticket (VAT)](./vote-accounts.md#validator-admission-ticket)
+of 0.8 SOL is burned from each admitted validator's vote account once per epoch.
 
 ## Monitor Your Staked Validator
 

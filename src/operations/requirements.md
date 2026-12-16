@@ -9,10 +9,11 @@ pagination_label: Requirements to Operate a Validator
 
 There is no strict minimum amount of SOL required to run an Agave validator on Solana.
 
-However in order to participate in consensus, a vote account is required which
-has a rent-exempt reserve of 0.02685864 SOL. Voting also requires sending a vote
-transaction for each block the validator agrees with, which can cost up to
-1.1 SOL per day.
+However in order to participate in consensus, a vote account is required, which
+must hold the rent-exempt reserve for its 3,762 bytes (run `solana rent 3762` to
+see the amount). A
+[validator admission ticket (VAT)](./guides/vote-accounts.md#validator-admission-ticket)
+of 0.8 SOL is also burned from the vote account once per epoch.
 
 ## Hardware Recommendations
 

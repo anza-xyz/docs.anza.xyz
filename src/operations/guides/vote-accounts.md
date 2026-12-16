@@ -162,19 +162,15 @@ additional buffer.
 
 ### Validator Identity
 
-The _validator identity_ is a system account that is used to pay for all the
-vote transaction fees submitted to the vote account. Because the validator is
-expected to vote on most valid blocks it receives, the validator identity
-account is frequently (potentially multiple times per second) signing
-transactions and paying fees. For this reason the validator identity keypair
-must be stored as a "hot wallet" in a keypair file on the same system the
-validator process is running.
+The _validator identity_ is a system account that identifies the validator on
+the network. The validator signs its gossip messages and the blocks it produces
+with the identity keypair, so the keypair must be stored as a "hot wallet" in a
+keypair file on the same system the validator process is running. By default,
+the validator's block revenue is paid to this account.
 
 Because a hot wallet is generally less secure than an offline or "cold" wallet,
-the validator operator may choose to store only enough SOL on the identity
-account to cover voting fees for a limited amount of time, such as a few weeks
-or months. The validator identity account could be periodically topped off from
-a more secure wallet.
+the validator operator may choose to keep only a small amount of SOL on the
+identity account and periodically move the rest to a more secure wallet.
 
 This practice can reduce the risk of loss of funds if the validator node's disk
 or file system becomes compromised or corrupted.
@@ -186,19 +182,13 @@ by using the
 
 ### Vote Authority
 
-The _vote authority_ keypair is used to sign each vote transaction the validator
-node wants to submit to the cluster. This doesn't necessarily have to be unique
-from the validator identity, as you will see later in this document. Because the
-vote authority, like the validator identity, is signing transactions frequently,
-this also must be a hot keypair on the same file system as the validator
-process.
-
-The vote authority can be set to the same address as the validator identity. If
-the validator identity is also the vote authority, only one signature per vote
-transaction is needed in order to both sign the vote and pay the transaction
-fee. Because transaction fees on Solana are assessed per-signature, having one
-signer instead of two will result in half the transaction fee paid compared to
-setting the vote authority and validator identity to two different accounts.
+The _vote authority_ keypair is used to sign each vote the validator node sends
+to the cluster. Votes are signed with the BLS key derived from the vote
+authority keypair (see [Set the BLS Public Key](#set-the-bls-public-key)). The
+vote authority doesn't necessarily have to be unique from the validator
+identity, as you will see later in this document. Because the vote authority,
+like the validator identity, is signing frequently, this also must be a hot
+keypair on the same file system as the validator process.
 
 The vote authority can be set when the vote account is created. If it is not
 provided, the default behavior is to assign it the same as the validator
